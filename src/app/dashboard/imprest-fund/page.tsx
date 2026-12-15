@@ -534,12 +534,12 @@ export default function ImprestFundPage() {
           .print-btn { position: fixed; top: 20px; right: 20px; padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 6px; }
           .print-btn:hover { background: #2563eb; }
           @media print { .print-btn { display: none; } }
-          .signature-section { margin-top: 40px; padding-left: 20px; }
-          .signature-section .print-date { font-size: 13px; margin-bottom: 8px; }
-          .signature-section .title { font-size: 14px; font-weight: bold; margin-bottom: 0; }
+          .signature-section { margin-top: 40px; break-inside: avoid; }
+          .signature-section .print-date { font-size: 14px; margin-bottom: 4px; }
+          .signature-columns { display: flex; justify-content: space-between; gap: 32px; }
+          .signature-section .title { font-size: 14px; font-weight: bold; margin: 0; }
           .signature-section .signature-space { height: 80px; }
-          .signature-section .name { font-size: 14px; font-weight: bold; margin-bottom: 2px; }
-          .signature-section .nik { font-size: 13px; font-weight: bold; }
+          .signature-section .name, .signature-section .position { font-size: 14px; font-weight: normal; margin: 0; line-height: 1.4; }
         </style>
       </head>
       <body>
@@ -577,10 +577,20 @@ export default function ImprestFundPage() {
         </table>
         <div class="signature-section">
           <p class="print-date">Jakarta, ${format(new Date(), 'dd MMMM yyyy', { locale: idLocale })}</p>
-          <p class="title">Manager Facility Infrastructure</p>
-          <div class="signature-space"></div>
-          <p class="name">Yudhi Suryanto</p>
-          <p class="nik">NIK 870024</p>
+          <div class="signature-columns">
+            <div>
+              <p class="title">Dibuat oleh,</p>
+              <div class="signature-space"></div>
+              <p class="name">Nida Azizah/972066</p>
+              <p class="position">Officer 2 Energy Sustainability</p>
+            </div>
+            <div>
+              <p class="title">Disetujui oleh,</p>
+              <div class="signature-space"></div>
+              <p class="name">Yudhi Suryanto/870024</p>
+              <p class="position">Manager Facility Infrastructure</p>
+            </div>
+          </div>
         </div>
       </body>
       </html>
